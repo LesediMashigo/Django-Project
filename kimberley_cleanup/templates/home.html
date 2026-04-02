@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="action-cards">
+        <a href="{% url 'report_form' %}" class="card">
+            <div class="card-icon">🚛</div>
+            <h3>Report Illegal Dumping</h3>
+            <p>Take a photo and report dumping sites</p>
+        </a>
+        <a href="{% url 'recyclers' %}" class="card">
+            <div class="card-icon">♻️</div>
+            <h3>Find Legal Disposal</h3>
+            <p>Locate recycling centers and drop-off points</p>
+        </a>
+        <a href="{% url 'my_reports' %}" class="card">
+            <div class="card-icon">📋</div>
+            <h3>Track My Reports</h3>
+            <p>View status of your submitted reports</p>
+        </a>
+    </div>
+    <div class="map-preview">
+        <h3>Community Clean Map</h3>
+        <div class="map-placeholder">
+            <p>🗺️ Map showing recent reported sites in Kimberley</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Find Legal Disposal - Kimberley Clean-up Crew{% endblock %}
+
+{% block content %}
+<div class="disposal-view">
+    <h2>Find Legal Disposal</h2>
+    <div class="map-preview">
+        <p>🗺️ Map view showing nearby locations</p>
+    </div>
+
+    <div class="facility-card">
+        <h3>🏭 Galeshewe Waste Transfer Station</h3>
+        <p>📍 24 Phakamile Road, Galeshewe</p>
+        <p>⏰ Mon-Fri: 7am-4pm | Sat: 8am-12pm</p>
+        <p>🚗 2.3km from your location</p>
+        <a href="tel:0538306000" class="call-btn">📞 Call 053 830 6000</a>
+    </div>
+
+    <div class="facility-card">
+        <h3>♻️ Kimberley Recyclers</h3>
+        <p>📍 15 Industrial Road, Kimberley</p>
+        <p>♻️ Accepts: cardboard, plastic, glass</p>
+        <a href="tel:0538612345" class="call-btn">📞 Call 053 861 2345</a>
+    </div>
+
+    <div class="facility-card">
+        <h3>📦 Spaza Shop Waste Collection</h3>
+        <p>🚛 Free collection for registered spaza shops</p>
+        <p>Call to schedule collection</p>
+        <a href="tel:0800123456" class="call-btn">📞 Call 0800 123 456</a>
+    </div>
+</div>
+{% endblock %}

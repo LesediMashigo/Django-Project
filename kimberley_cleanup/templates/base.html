@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kimberley Clean-up Crew{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Kimberley Clean-up Crew</h1>
+        <div class="notifications">🔔</div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="{% url 'home' %}" class="nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </a>
+        <a href="{% url 'report_form' %}" class="nav-item {% if request.resolver_match.url_name == 'report_form' %}active{% endif %}">
+            <span class="nav-icon">📷</span>
+            <span class="nav-label">Report</span>
+        </a>
+        <a href="{% url 'my_reports' %}" class="nav-item {% if request.resolver_match.url_name == 'my_reports' %}active{% endif %}">
+            <span class="nav-icon">📋</span>
+            <span class="nav-label">Track</span>
+        </a>
+        <a href="{% url 'map' %}" class="nav-item {% if request.resolver_match.url_name == 'map' %}active{% endif %}">
+            <span class="nav-icon">🗺️</span>
+            <span class="nav-label">Map</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Me</span>
+        </a>
+    </nav>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

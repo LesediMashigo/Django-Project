@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <a href="{% url 'home' %}" class="back-link">← Back</a>
+        <h2>Report Illegal Dumping</h2>
+    </div>
+    
+    <form method="post" enctype="multipart/form-data" id="reportForm">
+        {% csrf_token %}
+        
+        <!-- Photo Upload -->
+        <div class="form-group photo-upload">
+            <label>📷 Take Photo</label>
+            <div class="photo-preview" id="photoPreview">
+                <span class="placeholder-text">Tap to capture dumping site</span>
+            </div>
+            <input type="file" name="photo" id="photoInput" accept="image/*" capture="environment" required>
+            <small>Upload photo of the illegal dumping site</small>
+        </div>
+        
+        <!-- Location -->
+        <div class="form-group location-group">
+            <label>📍 Location</label>
+            <button type="button" id="getLocationBtn" class="location-btn">📍 Use My Current Location</button>
+            <input type="text" name="location_description" id="locationDesc" placeholder="Street name or landmark" required>
+            <input type="hidden" name="latitude" id="latitude">
+            <input type="hidden" name="longitude" id="longitude">
+            <div id="locationStatus" class="location-status"></div>
+        </div>
+        
+        <!-- Area Selection -->
+        <div class="form-group">
+            <label>🏘️ Area in Kimberley</label>
+            <select name="area" required>
+                <option value="galeshewe">Galeshewe</option>
+                <option value="roodepan">Roodepan</option>
+                <option value="greenpoint">Greenpoint</option>
+                <option value="other">Other Kimberley Area</option>
+            </select>
+        </div>
+        
+        <!-- Category -->
+        <div class="form-group">
+            <label>🏷️ Category</label>
+            <div class="category-buttons">
+                <button type="button" data-cat="household" class="cat-btn">🗑️ Household</button>
+                <button type="button" data-cat="spaza" class="cat-btn">🏪 Spaza Shop</button>
+                <button type="button" data-cat="bulk" class="cat-btn">🚛 Bulk</button>
+                <button type="button" data-cat="hazardous" class="cat-btn">⚠️ Hazardous</button>
+                <button type="button" data-cat="garden" class="cat-btn">🌿 Garden</button>
+            </div>
+            <input type="hidden" name="category" id="category" required>
+        </div>
+        
+        <!-- Anonymous Toggle -->
+        <div class="form-group anonymous-group">
+            <label>🔒 Report Anonymously</label>
+            <div class="toggle-switch">
+                <span class="toggle-label">OFF</span>
+                <label class="switch">
+                    <input type="checkbox" name="is_anonymous" id="anonymousToggle">
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">ON</span>
+            </div>
+            <small class="info-text">ℹ️ Your name and number will NOT be shared with the public. Only Sol Plaatje Municipality sees the report.</small>
+        </div>
+        
+        <!-- Description -->
+        <div class="form-group">
+            <label>📝 Description (optional)</label>
+            <textarea name="description" rows="3" placeholder="Any additional details..."></textarea>
+        </div>
+        
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn">🚛 SUBMIT REPORT</button>
+    </form>
+</div>
+
+<script>
+    // Photo preview
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+    
+    photoInput.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                photoPreview.innerHTML = `<img src="${e.target.result}" class="preview-image">`;
+            };
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+    
+    // Get location
+    const getLocationBtn = document.getElementById('getLocationBtn');
+    const locationStatus = document.getElementById('locationStatus');
+    
+    getLocationBtn.addEventListener('click', function() {
+        if (navigator.geolocation) {
+            locationStatus.innerHTML = '📍 Getting location...';
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    document.getElementById('latitude').value = position.coords.latitude;
+                    document.getElementById('longitude').value = position.coords.longitude;
+                    locationStatus.innerHTML = '✅ Location captured!';
+                    locationStatus.style.color = 'green';
+                },
+                function(error) {
+                    locationStatus.innerHTML = '❌ Could not get location. Please enter manually.';
+                    locationStatus.style.color = 'red';
+                }
+            );
+        } else {
+            locationStatus.innerHTML = '❌ Location not supported. Please enter manually.';
+        }
+    });
+    
+    // Category selection
+    const catButtons = document.querySelectorAll('.cat-btn');
+    const categoryInput = document.getElementById('category');
+    
+    catButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            catButtons.forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            categoryInput.value = this.dataset.cat;
+        });
+    });
+</script>
+{% endblock %}

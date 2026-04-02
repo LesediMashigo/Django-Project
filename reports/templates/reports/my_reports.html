@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="reports-container">
+    <div class="page-header">
+        <h2>📋 My Reports</h2>
+    </div>
+    
+    <!-- Summary -->
+    <div class="summary-stats">
+        <div class="summary-item">
+            <span class="summary-number">{{ reports|length }}</span>
+            <span class="summary-label">Total Reports</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-number">{{ reports|length }}</span>
+            <span class="summary-label">Active</span>
+        </div>
+    </div>
+    
+    <!-- Reports List -->
+    <div class="reports-list">
+        {% if reports %}
+            {% for report in reports %}
+                <a href="{% url 'report_detail' report.id %}" class="report-card-item">
+                    <div class="report-header">
+                        <span class="report-reference">{{ report.reference_number }}</span>
+                        <span class="report-status status-{{ report.status }}">
+                            {{ report.get_status_display }}
+                        </span>
+                    </div>
+                    <div class="report-details">
+                        <div class="report-location">
+                            📍 {{ report.location_description }}
+                            <span class="report-area">({{ report.get_area_display }})</span>
+                        </div>
+                        <div class="report-category">🏷️ {{ report.get_category_display }}</div>
+                        {% if report.scheduled_date %}
+                            <div class="report-scheduled">📅 Scheduled: {{ report.scheduled_date }}</div>
+                        {% endif %}
+                        <div class="report-date">📆 Reported: {{ report.created_at|date:"d M Y" }}</div>
+                    </div>
+                </a>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <span class="empty-icon">🗑️</span>
+                <h3>No reports yet</h3>
+                <p>Be the first to report illegal dumping in your community!</p>
+                <a href="{% url 'report_issue' %}" class="report-btn">Report Now</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

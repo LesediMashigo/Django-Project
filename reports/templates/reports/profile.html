@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="reports-container">
+    <div class="page-header">
+        <h2>👤 My Profile</h2>
+        {% if request.user.is_authenticated %}
+            <p>Logged in as {{ request.user.username }}</p>
+        {% else %}
+            <p>Anonymous user</p>
+        {% endif %}
+    </div>
+
+    <div class="summary-stats">
+        <div class="summary-item">
+            <span class="summary-number">{{ stats.total_reports }}</span>
+            <span class="summary-label">Total Reports</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-number">{{ stats.active_reports }}</span>
+            <span class="summary-label">Active Reports</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-number">{{ stats.completed_reports }}</span>
+            <span class="summary-label">Completed Reports</span>
+        </div>
+    </div>
+
+    <div class="reports-list">
+        {% if user_reports %}
+            {% for report in user_reports %}
+                <a href="{% url 'report_detail' report.id %}" class="report-card-item">
+                    <div class="report-header">
+                        <span class="report-reference">{{ report.reference_number }}</span>
+                        <span class="report-status status-{{ report.status }}">{{ report.get_status_display }}</span>
+                    </div>
+                    <div class="report-details">
+                        <div class="report-location">📍 {{ report.location_description }}</div>
+                        <div class="report-category">🏷️ {{ report.get_category_display }}</div>
+                        <div class="report-date">📆 {{ report.created_at|date:'d M Y' }}</div>
+                    </div>
+                </a>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p>No reports yet. Start by reporting a dumping site.</p>
+                <a href="{% url 'report_issue' %}" class="report-btn">Report Now</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-header">
+        <a href="{% url 'my_reports' %}" class="back-link">← Back to Reports</a>
+        <h2>Report {{ report.reference_number }}</h2>
+    </div>
+    
+    <!-- Status Timeline -->
+    <div class="status-timeline">
+        <div class="timeline-step {% if report.status == 'received' %}active{% endif %}">
+            <div class="step-icon">📨</div>
+            <div class="step-label">Received</div>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step {% if report.status == 'assigned' %}active{% endif %}">
+            <div class="step-icon">👥</div>
+            <div class="step-label">Assigned</div>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step {% if report.status == 'scheduled' %}active{% endif %}">
+            <div class="step-icon">📅</div>
+            <div class="step-label">Scheduled</div>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step {% if report.status == 'completed' %}active{% endif %}">
+            <div class="step-icon">✅</div>
+            <div class="step-label">Completed</div>
+        </div>
+    </div>
+    
+    <!-- Report Details -->
+    <div class="detail-card">
+        <div class="detail-section">
+            <h3>📍 Location</h3>
+            <p><strong>{{ report.location_description }}</strong></p>
+            <p>Area: {{ report.get_area_display }}</p>
+            {% if report.latitude %}
+                <p>Coordinates: {{ report.latitude }}, {{ report.longitude }}</p>
+            {% endif %}
+        </div>
+        
+        <div class="detail-section">
+            <h3>🏷️ Details</h3>
+            <p><strong>Category:</strong> {{ report.get_category_display }}</p>
+            {% if report.description %}
+                <p><strong>Description:</strong> {{ report.description }}</p>
+            {% endif %}
+            <p><strong>Reported:</strong> {{ report.created_at|date:"d M Y, H:i" }}</p>
+            {% if report.scheduled_date %}
+                <p><strong>Cleanup scheduled:</strong> {{ report.scheduled_date }}</p>
+            {% endif %}
+            {% if report.completed_date %}
+                <p><strong>Completed:</strong> {{ report.completed_date }}</p>
+            {% endif %}
+        </div>
+        
+        <div class="detail-section">
+            <h3>📸 Photo Evidence</h3>
+            {% if report.photo %}
+                <img src="{{ report.photo.url }}" class="evidence-photo" alt="Dumping site">
+            {% endif %}
+        </div>
+        
+        {% if report.after_photo %}
+            <div class="detail-section before-after">
+                <h3>✅ After Cleanup</h3>
+                <img src="{{ report.after_photo.url }}" class="evidence-photo" alt="Cleaned site">
+            </div>
+        {% endif %}
+        
+        {% if report.rejection_reason %}
+            <div class="detail-section rejection">
+                <h3>⚠️ Cannot Action</h3>
+                <p>{{ report.rejection_reason }}</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- WhatsApp Update Button -->
+    <button class="whatsapp-btn" onclick="sendWhatsApp('{{ report.reference_number }}')">
+        📱 Get WhatsApp Update
+    </button>
+</div>
+
+<script>
+    function sendWhatsApp(refNumber) {
+        const message = `Hi, I want to get an update on my report ${refNumber}.`;
+        const phone = "27761234567";
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="home-container">
+    <!-- Welcome Message -->
+    <div class="welcome-section">
+        <h2>Welcome to Galeshewe!</h2>
+        <p>Report illegal dumping, find legal disposal options, and track your reports.</p>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.active }}</span>
+            <span class="stat-label">Active Reports</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.completed_this_month }}</span>
+            <span class="stat-label">Cleaned This Month</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.total }}</span>
+            <span class="stat-label">Total Reports</span>
+        </div>
+    </div>
+
+    <!-- Action Cards -->
+    <div class="action-cards">
+        <a href="{% url 'report_issue' %}" class="action-card report-card">
+            <div class="card-icon">🚛</div>
+            <h3>Report Illegal Dumping</h3>
+            <p>Take photo • Auto-location • Anonymous option</p>
+        </a>
+        
+        <a href="{% url 'disposal_map' %}" class="action-card disposal-card">
+            <div class="card-icon">♻️</div>
+            <h3>Find Legal Disposal</h3>
+            <p>Galeshewe Transfer Station • Recyclers near you</p>
+        </a>
+        
+        <a href="{% url 'my_reports' %}" class="action-card track-card">
+            <div class="card-icon">📋</div>
+            <h3>Track My Reports</h3>
+            <p>View status • See cleanup progress</p>
+        </a>
+    </div>
+
+    <!-- Recent Reports Preview -->
+    <div class="recent-section">
+        <h3>Recent Reports in Kimberley</h3>
+        <div class="recent-list">
+            {% for report in recent_reports %}
+                <div class="recent-item">
+                    <span class="recent-status status-{{ report.status }}"></span>
+                    <span class="recent-location">{{ report.location_description }}</span>
+                    <span class="recent-area">{{ report.get_area_display }}</span>
+                </div>
+            {% empty %}
+                <p>No reports yet. Be the first to report!</p>
+            {% endfor %}
+        </div>
+        <a href="{% url 'disposal_map' %}" class="view-map-link">🗺️ View Community Clean Map →</a>
+    </div>
+</div>
+{% endblock %}

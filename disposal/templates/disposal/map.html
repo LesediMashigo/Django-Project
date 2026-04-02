@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="map-container">
+    <div class="page-header">
+        <h2>🗺️ Find Legal Disposal</h2>
+        <p>Locations in Kimberley where you can legally dispose of waste</p>
+    </div>
+    
+    <!-- Map Placeholder (in production, use Leaflet or Google Maps) -->
+    <div class="map-placeholder">
+        <div class="map-mock">
+            <div class="mock-marker" style="top: 30%; left: 40%;">
+                🏭 Galeshewe Transfer Station
+            </div>
+            <div class="mock-marker" style="top: 50%; left: 60%;">
+                ♻️ Kimberley Recyclers
+            </div>
+            <div class="mock-marker" style="top: 70%; left: 30%;">
+                📦 Spaza Collection
+            </div>
+        </div>
+    </div>
+    
+    <!-- Disposal Sites List -->
+    <div class="sites-list">
+        <h3>Disposal Sites Near You</h3>
+        
+        <div class="site-card">
+            <div class="site-icon">🏭</div>
+            <div class="site-info">
+                <h4>Galeshewe Waste Transfer Station</h4>
+                <p>📍 24 Phakamile Road, Galeshewe</p>
+                <p>⏰ Mon-Fri: 7am-4pm | Sat: 8am-12pm</p>
+                <p>♻️ Accepts: Household waste, garden waste, recyclables</p>
+                <a href="tel:0538306000" class="call-btn">📞 CALL 053 830 6000</a>
+                <p class="distance">🚗 2.3km from Galeshewe CBD</p>
+            </div>
+        </div>
+        
+        <div class="site-card">
+            <div class="site-icon">♻️</div>
+            <div class="site-info">
+                <h4>Kimberley Recyclers</h4>
+                <p>📍 15 Industrial Road, Kimberley</p>
+                <p>⏰ Mon-Fri: 8am-5pm | Sat: 9am-1pm</p>
+                <p>♻️ Accepts: Cardboard, plastic, glass, paper, metals</p>
+                <a href="tel:0538612345" class="call-btn">📞 CALL 053 861 2345</a>
+                <p class="distance">🚗 5.1km from Galeshewe</p>
+            </div>
+        </div>
+        
+        <div class="site-card">
+            <div class="site-icon">📦</div>
+            <div class="site-info">
+                <h4>Spaza Shop Waste Collection</h4>
+                <p>📍 Free collection for registered spaza shops</p>
+                <p>⏰ Collection: Tuesdays and Thursdays</p>
+                <p>♻️ Accepts: Cardboard boxes, plastic packaging, food waste</p>
+                <a href="tel:0800123456" class="call-btn">📞 CALL 0800 123 456</a>
+                <p class="distance">🚛 Call to schedule collection</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info-note">
+        <p>💡 <strong>Tip:</strong> Separate recyclables from general waste for easier disposal.</p>
+    </div>
+</div>
+{% endblock %}
